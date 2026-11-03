@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.charging.dao.ChargeOrderDao">
+
+    <sql id="columns">
+        id, order_no AS orderNo, user_id AS userId, pile_id AS pileId,
+        reservation_id AS reservationId, start_time AS startTime, end_time AS endTime,
+        energy, unit_price AS unitPrice, service_fee AS serviceFee, amount, status, create_time AS createTime
+    </sql>
+
+    <select id="findAll" resultType="ChargeOrder">
+        SELECT <include refid="columns"/> FROM t_order ORDER BY id
+    </select>
+
+    <select id="findByUserId" resultType="ChargeOrder">
+        SELECT <include refid="columns"/> FROM t_order WHERE user_id = #{userId} ORDER BY id
+    </select>
+
+    <select id="findById" resultType="ChargeOrder">
+        SELECT <include refid="columns"/> FROM t_order WHERE id = #{id}
+    </select>
+
+    <select id="findByOrderNo" resultType="ChargeOrder">
+        SELECT <include refid="columns"/> FROM t_order WHERE order_no = #{orderNo}
+    </select>
+
+    <insert id="insert" parameterType="ChargeOrder" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO t_order (order_no, user_id, pile_id, reservation_id, start_time, end_time,
+                             energy, unit_price, service_fee, amount, status)
+        VALUES (#{orderNo}, #{userId}, #{pileId}, #{reservationId}, #{startTime}, #{endTime},
+                #{energy}, #{unitPrice}, #{serviceFee}, #{amount}, #{status})
+    </insert>
+
+    <update id="update" parameterType="ChargeOrder">
+        UPDATE t_order
+        SET start_time = #{startTime},
+            end_time   = #{endTime},
+            energy     = #{energy},
+            unit_price = #{unitPrice},
+            service_fee = #{serviceFee},
+            amount     = #{amount}
+        WHERE id = #{id}
+    </update>
+
+    <update id="updateStatus">
+        UPDATE t_order SET status = #{status} WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM t_order WHERE id = #{id}
+    </delete>
+
+    <select id="countAll" resultType="int">
+        SELECT COUNT(*) FROM t_order
+    </select>
+
+    <select id="sumAmount" resultType="double">
+        SELECT COALESCE(SUM(amount), 0) FROM t_order WHERE status IN (1, 2)
+    </select>
+
+    <select id="countToday" resultType="int">
+        SELECT COUNT(*) FROM t_order WHERE DATE(create_time) = CURDATE()
+    </select>
+
+    <select id="countByStatus" resultType="int">
+        SELECT COUNT(*) FROM t_order WHERE status = #{status}
+    </select>
+
+    <select id="countGroupByPile" resultType="map">
+        SELECT pile_id AS pileId, COUNT(*) AS cnt
+        FROM t_order
+        GROUP BY pile_id
+        ORDER BY cnt DESC
+        LIMIT #{limit}
+    </select>
+</mapper>

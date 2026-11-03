@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.charging.dao.BillingDao">
+
+    <sql id="columns">
+        id, order_id AS orderId, pile_id AS pileId,
+        start_time AS startTime, end_time AS endTime,
+        duration_min AS durationMin, energy, unit_price AS unitPrice,
+        service_fee AS serviceFee, amount, create_time AS createTime
+    </sql>
+
+    <select id="findAll" resultType="Billing">
+        SELECT <include refid="columns"/> FROM t_billing ORDER BY id
+    </select>
+
+    <select id="findById" resultType="Billing">
+        SELECT <include refid="columns"/> FROM t_billing WHERE id = #{id}
+    </select>
+
+    <select id="findByOrderId" resultType="Billing">
+        SELECT <include refid="columns"/> FROM t_billing WHERE order_id = #{orderId}
+    </select>
+
+    <insert id="insert" parameterType="Billing" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO t_billing (order_id, pile_id, start_time, end_time, duration_min, energy, unit_price, service_fee, amount)
+        VALUES (#{orderId}, #{pileId}, #{startTime}, #{endTime}, #{durationMin}, #{energy}, #{unitPrice}, #{serviceFee}, #{amount})
+    </insert>
+
+    <delete id="deleteById">
+        DELETE FROM t_billing WHERE id = #{id}
+    </delete>
+</mapper>
