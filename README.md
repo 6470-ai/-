@@ -2,6 +2,31 @@
 
 基于 **Spring + SpringMVC + MyBatis** 的 Maven Web 工程，包含：**用户、桩位、预约、订单、计费、统计**六大模块，带完整 Web 管理界面。
 
+仓库地址：<https://github.com/6470-ai/->
+
+## 技术栈
+
+| 层次 | 技术 | 版本 |
+|---|---|---|
+| 运行环境 | Java EE 8（`javax.servlet.*`）、Tomcat 9、JDK 11 | Tomcat 9.0.123 / JDK 11.0.31 |
+| 构建 | Maven（`war` 打包） | 3.8.8 |
+| 控制层 | Spring MVC（基于 `javax.servlet`，非 Jakarta EE 9） | 5.3.20 |
+| 持久层 | MyBatis + Druid 连接池 | 3.5.11 / 1.2.15 |
+| 数据库 | MySQL 8（`utf8mb4`） | 8.0.45 |
+| 视图 | 原生单页 HTML + Jackson JSON | 2.13.4 |
+
+> 本项目固定使用 Java EE 8 基线，**不含 `jakarta.*` 包、不使用 Tomcat 10+**。
+
+## 部署
+
+从零部署（本机 / 云服务器 / Docker Compose 三种方式、故障分支与验证脚本）见 **[DEPLOY.md](DEPLOY.md)**。
+
+快速自检：
+
+```bash
+bash scripts/deploy-verify.sh http://localhost:8080/charging-pile
+```
+
 ## 功能清单
 
 | 模块 | 功能 |
@@ -91,3 +116,29 @@ charging-pile/
 ## 已验证
 
 `mvn clean package -DskipTests` 编译打包通过，已部署到 Tomcat 并通过接口实测（登录、桩位、下单计费、支付、统计均返回正常数据）。
+
+部署自检脚本实测结果（2026-12-01，Windows + Tomcat 9.0.123 + MySQL 8.0.45）：
+
+```
+[PASS] pile list  (http://localhost:8080/charging-pile/pile/list)
+[PASS] stats      (http://localhost:8080/charging-pile/stats/overview)
+[PASS] billing    (http://localhost:8080/charging-pile/billing/list)
+[PASS] login api
+== verification passed ==
+```
+
+## 配对部署验证
+
+本项目已由【搭档姓名】在【操作系统 + JDK/Tomcat 版本】环境中独立部署成功
+（部署时间：待补充；访问方式：http://【主机】:8080/charging-pile/）。
+
+- 搭档仓库中的部署记录：待补充（issue / commit / 文档链接）
+- 部署截图：待补充
+- 搭档对 `DEPLOY.md` 的可复现性反馈：待补充
+
+## 提交记录
+
+| commit | 说明 |
+|---|---|
+| `0e39a2d` | 首次提交：SSM 工程全量源码、SQL 脚本、Web 界面、README、.gitignore（47 个文件） |
+
