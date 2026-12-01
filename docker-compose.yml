@@ -1,0 +1,51 @@
+# ============================================================
+# 充电桩预约与计费系统 —— Docker Compose 一键启动
+# 前置：先执行 mvn clean package -DskipTests，生成 target/charging-pile/ 解包目录
+# 启动：docker compose up -d
+# 访问：http://localhost:8080/charging-pile/
+# ============================================================
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: charging-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: "123456"
+      MYSQL_DATABASE: charging_pile_db
+      TZ: Asia/Shanghai
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_general_ci
+      - --default-authentication-plugin=mysql_native_password
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./sql/charging_pile_db.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-p123456"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  tomcat:
+    image: tomcat:9.0-jdk11-temurin
+    container_name: charging-tomcat
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      TZ: Asia/Shanghai
+      JAVA_OPTS: "-Dfile.encoding=UTF-8 -Xms256m -Xmx512m"
+    ports:
+      - "8080:8080"
+    volumes:
+      # 挂载 Maven 生成的解包目录作为应用目录（上下文路径 /charging-pile）
+      - ./target/charging-pile:/usr/local/tomcat/webapps/charging-pile
+      # 覆盖应用内数据库配置，使应用连到 compose 内的 mysql 服务
+      - ./config/docker/jdbc.properties:/usr/local/tomcat/webapps/charging-pile/WEB-INF/classes/jdbc.properties:ro
+
+volumes:
+  mysql-data:

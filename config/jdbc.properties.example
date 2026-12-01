@@ -1,0 +1,20 @@
+# ============================================================
+# 数据库连接配置模板（部署时复制为 src/main/resources/jdbc.properties）
+# 用法：cp config/jdbc.properties.example src/main/resources/jdbc.properties
+# 注意：真实密码不要提交到仓库
+# ============================================================
+jdbc.driver=com.mysql.cj.jdbc.Driver
+
+# 本机或单机 MySQL：把 localhost 换成数据库主机地址
+jdbc.url=jdbc:mysql://localhost:3306/charging_pile_db?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+
+# Docker Compose 场景下，主机名改为服务名 mysql：
+# jdbc.url=jdbc:mysql://mysql:3306/charging_pile_db?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+
+jdbc.username=root
+jdbc.password=请填写数据库密码
+
+# 连接池（Druid）
+jdbc.pool.initialSize=5
+jdbc.pool.maxActive=20
+jdbc.pool.maxWait=60000
