@@ -17,6 +17,15 @@
 
 > 本项目固定使用 Java EE 8 基线，**不含 `jakarta.*` 包、不使用 Tomcat 10+**。
 
+## 仓库其他内容
+
+| 目录 | 内容 |
+|---|---|
+| [`docs/实验报告/`](docs/实验报告/) | 课程八份实验报告（Word），含真实运行截图与命令证据 |
+| [`lab-demo/`](lab-demo/) | 实验一至三的练习工程：Servlet 生命周期、JDBC 台账 CRUD、会话与过滤器链 |
+| [`DEPLOY.md`](DEPLOY.md) | 三种部署方式、故障分支、回滚步骤 |
+| [`CHANGELOG.md`](CHANGELOG.md) | 按八个实验推进顺序记录的改动 |
+
 ## 部署
 
 从零部署（本机 / 云服务器 / Docker Compose 三种方式、故障分支与验证脚本）见 **[DEPLOY.md](DEPLOY.md)**。
