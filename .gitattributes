@@ -1,0 +1,12 @@
+* text=auto
+*.java   text
+*.xml    text
+*.jsp    text
+*.md     text
+*.sql    text
+*.bat    text eol=crlf
+*.ps1    text eol=crlf
+*.sh     text eol=lf
+*.docx   binary
+*.png    binary
+*.war    binary
